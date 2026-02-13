@@ -1,0 +1,12 @@
+{
+  "employee": {
+    "firstname": "",
+    "lastname": "",
+    "dateofbirth": "",
+    "Mobileno":  "",
+    "email":"",
+    "salary": "",
+    "currency": "",
+    "zipCode": ""
+  }
+}

@@ -1,0 +1,163 @@
+<mvc:View
+    controllerName="anteric.info.i18nf.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:core="sap.ui.core"
+    displayBlock="true">
+
+    <Page>
+      <Panel headerText="validations by sap datatypes and custom datatype">
+        <f:SimpleForm
+            editable="true"
+            layout="ResponsiveGridLayout"
+            labelSpanXL="3"
+            labelSpanL="3"
+            labelSpanM="3"
+            labelSpanS="12"
+            adjustLabelSpan="false"
+            emptySpanXL="4"
+            emptySpanL="4"
+            emptySpanM="4"
+            emptySpanS="0"
+            columnsXL="1"
+            columnsL="1"
+            columnsM="1"
+            class="sapUiSmallMargin">
+
+            <f:content>
+
+                <Label text="First Name" />
+                <Input
+                    id="first"
+                    value="{
+                        path:'/employee/firstname',
+                        type:'sap.ui.model.type.String',
+                        constraints:{
+                            maxLength:10,
+                            search:'^[A-Za-z]+$'
+                        }
+                    }" />
+
+                <Label text="Date of Birth" />
+                <DatePicker
+                    value="{
+                        path:'/employee/dateofbirth',
+                        type:'sap.ui.model.type.Date',
+                        formatOptions:{
+                            source:{pattern:'yyyy/MM/dd'},
+                            pattern:'dd/MM/yyyy'
+                        }
+                    }" />
+
+                <Label text="Last Name" />
+                <Input
+                    value="{
+                        path:'/employee/lastname',
+                        type:'sap.ui.model.type.String',
+                        constraints:{
+                            minLength:1,
+                            maxLength:20,
+                            search:'^[A-Za-z]+$'
+                        }
+                    }" />
+
+                <Label text="Salary" />
+                <Input
+                    value="{
+                        path:'/employee/salary',
+                        type:'sap.ui.model.type.Float',
+                        formatOptions:{
+                            groupingEnabled:true,
+                            groupingSeparator:',',
+                            decimalSeparator:'.',
+                            minFractionDigits:2,
+                            maxFractionDigits:2
+                        }
+                    }" />
+
+                <Label text="Zipcode (Custom DataType)" />
+                <Input
+                    id="idZipcode"
+                    value="{
+                        path:'/employee/zipCode',
+                        type:'anteric.info.i18nf.model.zipcode'
+                    }" />
+
+                <Label text="mobile Number" />
+                <Input
+                    value="{
+                        path:'/employee/mobileno',
+                        type:'sap.ui.model.type.String',
+                        constraints:{
+                            search:'^[0-9]{10}$'
+                        }
+                    }" />
+
+                <Label text="Email Address" />
+                <Input
+                    type="Email"
+                    value="{
+                        path:'/employee/email',
+                        type:'sap.ui.model.type.String',
+                        constraints:{
+                            search:'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$'
+                        }
+                    }" />
+
+                <Label text="Two Field (Currency Example)" />
+                <Input
+                    value="{
+                        parts:[
+                            { path:'/employee/salary' },
+                            { path:'/employee/currency' }
+                        ],
+                        type:'sap.ui.model.type.Currency',
+                        formatOptions:{ showMeasure:true }
+                    }" />
+
+            </f:content>
+        </f:SimpleForm>
+        </Panel>
+        <Panel headerText="validations by regular expresss live change properties">
+        <f:SimpleForm
+            editable="true"
+            layout="ResponsiveGridLayout"
+            class="sapUiSmallMargin">
+
+            <f:content>
+
+                <Label text="First Name" />
+               <Input id="firstName" maxLength="10" liveChange="onLiveValidate" />
+
+                 <Label text="Zipcode" />
+                <Input id="zipCode" maxLength="6" liveChange="onLiveValidate" />
+
+              <Label text="Mobile Number" />
+               <Input id="mobile" type="Tel" maxLength="10" liveChange="onLiveValidate" />
+
+               <Label text="Email Address" />
+              <Input id="email" type="Email" liveChange="onLiveValidate" />
+              <Label text="Date of Birth" />
+<DatePicker 
+    id="dob" 
+    displayFormat="dd/MM/yyyy"
+    liveChange="onLiveValidate" />
+
+<Label text="Salary" />
+<Input 
+    id="salary" 
+    type="Number"
+    liveChange="onLiveValidate" />
+
+<Label text="Currency" />
+<Input 
+    id="currency"
+    maxLength="3"
+    liveChange="onLiveValidate" />
+
+            </f:content>
+        </f:SimpleForm>
+        </Panel>
+    </Page>
+</mvc:View>

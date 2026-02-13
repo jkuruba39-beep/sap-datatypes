@@ -1,0 +1,7 @@
+{
+  "xsappname": "antericinfoi18nf",
+  "tenant-mode": "dedicated",
+  "description": "Security profile of called application",
+  "scopes": [],
+  "role-templates": []
+}
